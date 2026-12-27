@@ -1,0 +1,23 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "issue_tracker",
+      "front_man": "tracker_assistant",
+      "aliases": [
+        "issue_tracker",
+        "tracker_assistant"
+      ],
+      "url": "issue_tracker"
+    }
+  ],
+  "imports": [
+    {
+      "network": "patchpilot",
+      "url": "https://rez-crew.github.io/patchpilot-web"
+    }
+  ],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

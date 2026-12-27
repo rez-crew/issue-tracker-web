@@ -1,0 +1,81 @@
+{
+  "brand": "Issue Tracker Assistant",
+  "networks": [
+    {
+      "name": "issue_tracker",
+      "front_man": "tracker_assistant",
+      "hocon": "./issue_tracker.network.json",
+      "description": "Ask PatchPilot on another site to triage GitHub issue #1.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Ask PatchPilot to triage GitHub issue #1.",
+        "What bugs are open here?",
+        "Can you fix it yourself?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://rez-crew.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only listed partner sites after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "issue_tracker",
+    "front_man": "tracker_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "issue_tracker",
+        "front_man": "tracker_assistant",
+        "aliases": [
+          "issue_tracker",
+          "tracker_assistant"
+        ],
+        "url": "issue_tracker"
+      }
+    ],
+    "imports": [
+      {
+        "network": "patchpilot",
+        "url": "https://rez-crew.github.io/patchpilot-web"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_tracker_state"
+    ]
+  }
+}
